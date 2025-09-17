@@ -1,105 +1,112 @@
-Genre Detection
-A lightweight genre and sound keyword prediction system that analyzes text scenes or stories and predicts possible genres (e.g., horror, mystery, romance, action) and sound effect (SFX) keywords.
+# Genre Detection & Sound Keyword Predictor
 
-This project uses:
+A Python package for extracting **genres** and **sound effect (SFX) keywords** from text at the sentence level.  
+Combines keyword matching, semantic similarity, and pretrained transformers to classify story/narrative content into genres like horror, mystery, romance, and more.
 
-Keyword-based matching
+---
 
-Semantic similarity with SentenceTransformers
+## Features
 
-Pretrained emotion/genre mapping with transformers
+- Sentence-level genre prediction with keyword-based and semantic embedding methods  
+- Sound effect keyword extraction to identify atmosphere and background cues  
+- Parallelized processing of large stories and scenes for performance  
+- Easy customization with extensible genre and emotion mappings  
 
-📂 Project Structure
-text
+---
+
+## Project Structure
+
 genre_detection/
-│── inference.py         # Core class GenrePredictor (genre + keyword detection logic)
-│── prompt_builder.py    # (Extendable) prompt construction utilities
-│── requirements.txt     # Dependencies
-│── README.md            # Project documentation
-⚡ Features
-Sentence-level genre classification using:
+│── inference.py # Core GenrePredictor class implementing detection logic
+│── prompt_builder.py # Additional prompt utilities (optional extension)
+│── requirements.txt # Python dependencies
+│── README.md # This documentation
 
-Keyword dictionary lookups
 
-Semantic similarity with embeddings
 
-Sound keyword extraction (e.g., footsteps, thunder) for background SFX use
+---
 
-Parallelized prediction for large documents/stories
+## Installation
 
-Extendable emotion-to-genre mapping strategy
+Recommended: use a Python virtual environment
 
-🔧 Installation
-Create a virtual environment and install dependencies:
+git clone https://github.com/your-username/your-repo-name.git
+cd your-repo-name
 
-bash
-# Clone the repo
-git clone https://github.com/panchami-K/text-generification.git
-cd genre_detection
-
-# (Optional) create virtual environment
+Create and activate venv (optional)
 python -m venv venv
-source venv/bin/activate    # On Linux/Mac
-venv\Scripts\activate       # On Windows
 
-# Install requirements
+Windows
+venv\Scripts\activate
+
+Linux/macOS
+source venv/bin/activate
+
 pip install -r requirements.txt
-📦 Requirements
-Your requirements.txt should include:
 
-text
-torch
-transformers
-sentence-transformers
-pyyaml
-requests
-(Adjust versions if needed.)
 
-▶️ Usage
-Example: Running Test Script
-bash
-python inference.py
-Or run your custom test file (as given in your main section):
 
-bash
-python test_large_story.py
-Example Code
-python
+---
+
+## Usage
+
+Here is a minimal example to get started:
+
 from inference import GenrePredictor
 
 predictor = GenrePredictor()
 
-story_text = """
-The abandoned mansion sat at the end of the street...
-Suddenly, a blood-curdling scream echoed from the attic...
+text = """
+The haunted mansion sat in silence as footsteps echoed from the shadows.
+A mysterious note hinted at secrets waiting to be revealed.
 """
 
-results = predictor.predict_scene(story_text)
+results = predictor.predict_scene(text)
 
 for res in results:
-    print("Sentence:", res["sentence"])
-    print("Genres detected:", res["detected_genres"])
-    print("Sound keywords:", res["sound_keywords"])
-    print("----")
-📝 Sample Output
+print(f"Sentence: {res['sentence']}")
+print(f"Genres detected: {res['detected_genres']}")
+print(f"Sound keywords: {res['sound_keywords']}")
+print("---")
+
 text
-📄 Sentence-level Genre & Sound Keyword Prediction (Large Story)
-================================================================================
 
-Sentence 1: The abandoned mansion sat at the end of the street, its windows shattered...
-  Genres detected: ['horror']
-  Sound keywords: ['creaking']
+---
 
-Sentence 2: Shadows flickered in the candlelight, and a cold wind howled...
-  Genres detected: ['horror']
-  Sound keywords: ['cold wind']
-...
-🚀 Extending the Project
-Add more genres and their keywords in GENRE_KEYWORDS (in inference.py).
+## Sample Output
 
-Customize the Emotion-to-Genre mapping in EMOTION_TO_GENRE_MAP.
+Sentence: The haunted mansion sat in silence as footsteps echoed from the shadows.
+Genres detected: ['horror']
+Sound keywords: ['footsteps']
 
-Add sound design mappings for background audio generation.
+Sentence: A mysterious note hinted at secrets waiting to be revealed.
+Genres detected: ['mystery']
+Sound keywords: []
 
-📜 License
-MIT License. Free to use and modify.
+
+
+---
+
+## Extending the Project
+
+- Add new genres and keywords in `GENRE_KEYWORDS` in `inference.py`  
+- Expand or fine-tune emotion-to-genre mappings  
+- Customize embedding models or thresholds for semantic matching  
+- Integrate with real-time audio or text pipelines  
+
+---
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Contact
+
+Your Name — your.email@example.com  
+Project Link: https://github.com/your-username/your-repo-name
+
+---
+
+*Happy genre detecting!* 🎭
