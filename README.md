@@ -94,18 +94,6 @@ Sound keywords: []
 - Customize embedding models or thresholds for semantic matching  
 - Integrate with real-time audio or text pipelines  
 
----
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## Contact
-
-Your Name — your.email@example.com  
-Project Link: https://github.com/your-username/your-repo-name
 
 ---
 
